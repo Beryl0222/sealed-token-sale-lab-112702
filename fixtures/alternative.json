@@ -1,0 +1,205 @@
+{
+  "synthetic": true,
+  "schemaVersion": 1,
+  "entities": {
+    "sale": {
+      "id": "ROUND1",
+      "chainId": 31337,
+      "supply": "1000",
+      "reservePrice": "10",
+      "maxPerBeneficiary": "600",
+      "penaltyBps": 1000,
+      "commitEnd": "2026-11-27T02:00:00Z",
+      "revealEnd": "2026-11-27T03:00:00Z",
+      "unlocks": [
+        {
+          "at": "2026-12-01",
+          "bps": 2500
+        },
+        {
+          "at": "2027-01-01",
+          "bps": 7500
+        }
+      ]
+    },
+    "bidders": [
+      {
+        "id": "B1",
+        "beneficiary": "U1",
+        "payer": "P1"
+      },
+      {
+        "id": "B2",
+        "beneficiary": "U1",
+        "payer": "P2"
+      },
+      {
+        "id": "B3",
+        "beneficiary": "U2",
+        "payer": "P3"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "e001",
+      "sequence": 1,
+      "observedAt": "2026-11-27T00:00:01+00:00",
+      "type": "commit",
+      "payload": {
+        "id": "C1",
+        "bidder": "B1",
+        "hash": "3269b6848f27c5d03870a6a7d6f896d430b0c10831579c942d20923977276950"
+      }
+    },
+    {
+      "id": "e002",
+      "sequence": 2,
+      "observedAt": "2026-11-27T00:00:02+00:00",
+      "type": "deposit",
+      "payload": {
+        "commit": "C1",
+        "amount": "7500",
+        "final": false
+      }
+    },
+    {
+      "id": "e003",
+      "sequence": 3,
+      "observedAt": "2026-11-27T00:00:03+00:00",
+      "type": "commit",
+      "payload": {
+        "id": "C2",
+        "bidder": "B2",
+        "hash": "915ba3c8a88288f882a8f65733a3956e15c835867cfa9eb6fd9925a8dfdb2fb6"
+      }
+    },
+    {
+      "id": "e004",
+      "sequence": 4,
+      "observedAt": "2026-11-27T00:00:04+00:00",
+      "type": "deposit",
+      "payload": {
+        "commit": "C2",
+        "amount": "4800",
+        "final": true
+      }
+    },
+    {
+      "id": "e005",
+      "sequence": 5,
+      "observedAt": "2026-11-27T00:00:05+00:00",
+      "type": "commit",
+      "payload": {
+        "id": "C3",
+        "bidder": "B3",
+        "hash": "c485f2a963c51b6c128075cd1bbb79822ea923c94174812c2c892589ae14ea74"
+      }
+    },
+    {
+      "id": "e006",
+      "sequence": 6,
+      "observedAt": "2026-11-27T00:00:06+00:00",
+      "type": "deposit",
+      "payload": {
+        "commit": "C3",
+        "amount": "8400",
+        "final": true
+      }
+    },
+    {
+      "id": "e007",
+      "sequence": 7,
+      "observedAt": "2026-11-27T00:00:07+00:00",
+      "type": "reveal",
+      "payload": {
+        "commit": "C1",
+        "chainId": 31337,
+        "round": "ROUND1",
+        "bidder": "B1",
+        "beneficiary": "U1",
+        "price": "15",
+        "quantity": "500",
+        "salt": "demo-one"
+      }
+    },
+    {
+      "id": "e008",
+      "sequence": 8,
+      "observedAt": "2026-11-27T00:00:08+00:00",
+      "type": "reveal",
+      "payload": {
+        "commit": "C2",
+        "chainId": 31337,
+        "round": "ROUND1",
+        "bidder": "B2",
+        "beneficiary": "U1",
+        "price": "12",
+        "quantity": "400",
+        "salt": "demo-two"
+      }
+    },
+    {
+      "id": "e009",
+      "sequence": 9,
+      "observedAt": "2026-11-27T00:00:09+00:00",
+      "type": "reveal",
+      "payload": {
+        "commit": "C3",
+        "chainId": 31337,
+        "round": "ROUND1",
+        "bidder": "B3",
+        "beneficiary": "U2",
+        "price": "12",
+        "quantity": "700",
+        "salt": "demo-three"
+      }
+    },
+    {
+      "id": "e010",
+      "sequence": 10,
+      "observedAt": "2026-11-27T00:00:10+00:00",
+      "type": "clear",
+      "payload": {
+        "round": "ROUND1"
+      }
+    },
+    {
+      "id": "e011",
+      "sequence": 11,
+      "observedAt": "2026-11-27T00:00:11+00:00",
+      "type": "refund_request",
+      "payload": {
+        "commit": "C2"
+      }
+    },
+    {
+      "id": "e012",
+      "sequence": 12,
+      "observedAt": "2026-11-27T00:00:12+00:00",
+      "type": "unlock_clock",
+      "payload": {
+        "date": "2026-12-01"
+      }
+    },
+    {
+      "id": "e013",
+      "sequence": 13,
+      "observedAt": "2026-11-27T00:00:13+00:00",
+      "type": "claim",
+      "payload": {
+        "beneficiary": "U1",
+        "quantity": "100"
+      }
+    },
+    {
+      "id": "e014",
+      "sequence": 14,
+      "observedAt": "2026-11-27T00:00:14+00:00",
+      "type": "income_withdrawal",
+      "payload": {
+        "amount": "10000"
+      }
+    }
+  ]
+}
