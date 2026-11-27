@@ -7,9 +7,9 @@ session.json 的 entities 为初始登记资料，events 为按 sequence 送达�
 金额和数量采用十进制整数字符串；业务协议明确的小数率、价格和风险值使用十进制字符串，不使用二进制浮点隐式改写输入。Bps为万分比，时间为UTC；未提供业务日期的报价在观察日生效。status中的pending或未知不等于失败，显式的done/paid/settled/accepted依其事件种类解释。
 
 事件种类与载荷字段：
-- commit：bidder, id, price, quantity, salt。
+- commit：bidder, id, hash。
 - deposit：amount, commit, final。
-- reveal：commit。
+- reveal：commit, chainId, round, bidder, beneficiary, price, quantity, salt。
 - clear：round。
 - refund_request：commit。
 - unlock_clock：date。
@@ -19,3 +19,5 @@ session.json 的 entities 为初始登记资料，events 为按 sequence 送达�
 这些输入可复制并修改为新的独立会话；它们没有预存成交分配、决策结果或业务账目。
 
 alternative.json 是独立会话，改变了一项实际输入事实；不要把两个会话合并成同一业务事件流。
+
+请求没有单独at时以observedAt作为链上受理时点；commit只有承诺哈希，明文出价在reveal后才可用于分配。解锁资料中的bps为各期新增比例，其累计值用于计算已解锁上限。

@@ -19,3 +19,16 @@ test('所有JSON资料均可读取',async()=>{
   if(name.endsWith('.json'))assert.ok(JSON.parse(await readFile('fixtures/'+name,'utf8')));
  }
 });
+
+test('承诺与公开资料位于各自业务时间窗',async()=>{
+ for(const file of ['session.json','alternative.json']){
+  const j=JSON.parse(await readFile('fixtures/'+file,'utf8'));
+  const s=j.entities.sale;
+  for(const e of j.events){
+   const at=Date.parse(e.observedAt);
+   if(e.type==='commit'){assert.ok(at<=Date.parse(s.commitEnd));assert.ok(e.payload.hash);assert.equal(e.payload.price,undefined);}
+   if(e.type==='reveal'){assert.ok(at>Date.parse(s.commitEnd));assert.ok(at<=Date.parse(s.revealEnd));assert.ok(e.payload.salt);}
+   if(e.type==='clear')assert.ok(at>Date.parse(s.revealEnd));
+  }
+ }
+});

@@ -44,7 +44,7 @@
     {
       "id": "e001",
       "sequence": 1,
-      "observedAt": "2026-11-27T00:00:01+00:00",
+      "observedAt": "2026-11-27T01:00:01Z",
       "type": "commit",
       "payload": {
         "id": "C1",
@@ -55,7 +55,7 @@
     {
       "id": "e002",
       "sequence": 2,
-      "observedAt": "2026-11-27T00:00:02+00:00",
+      "observedAt": "2026-11-27T01:00:02Z",
       "type": "deposit",
       "payload": {
         "commit": "C1",
@@ -66,7 +66,7 @@
     {
       "id": "e003",
       "sequence": 3,
-      "observedAt": "2026-11-27T00:00:03+00:00",
+      "observedAt": "2026-11-27T01:00:03Z",
       "type": "commit",
       "payload": {
         "id": "C2",
@@ -77,7 +77,7 @@
     {
       "id": "e004",
       "sequence": 4,
-      "observedAt": "2026-11-27T00:00:04+00:00",
+      "observedAt": "2026-11-27T01:00:04Z",
       "type": "deposit",
       "payload": {
         "commit": "C2",
@@ -88,7 +88,7 @@
     {
       "id": "e005",
       "sequence": 5,
-      "observedAt": "2026-11-27T00:00:05+00:00",
+      "observedAt": "2026-11-27T01:00:05Z",
       "type": "commit",
       "payload": {
         "id": "C3",
@@ -99,7 +99,7 @@
     {
       "id": "e006",
       "sequence": 6,
-      "observedAt": "2026-11-27T00:00:06+00:00",
+      "observedAt": "2026-11-27T01:00:06Z",
       "type": "deposit",
       "payload": {
         "commit": "C3",
@@ -110,7 +110,7 @@
     {
       "id": "e007",
       "sequence": 7,
-      "observedAt": "2026-11-27T00:00:07+00:00",
+      "observedAt": "2026-11-27T02:10:07Z",
       "type": "reveal",
       "payload": {
         "commit": "C1",
@@ -126,7 +126,7 @@
     {
       "id": "e008",
       "sequence": 8,
-      "observedAt": "2026-11-27T00:00:08+00:00",
+      "observedAt": "2026-11-27T02:10:08Z",
       "type": "reveal",
       "payload": {
         "commit": "C2",
@@ -142,7 +142,7 @@
     {
       "id": "e009",
       "sequence": 9,
-      "observedAt": "2026-11-27T00:00:09+00:00",
+      "observedAt": "2026-11-27T02:10:09Z",
       "type": "reveal",
       "payload": {
         "commit": "C3",
@@ -158,7 +158,7 @@
     {
       "id": "e010",
       "sequence": 10,
-      "observedAt": "2026-11-27T00:00:10+00:00",
+      "observedAt": "2026-11-27T03:01:10Z",
       "type": "clear",
       "payload": {
         "round": "ROUND1"
@@ -167,7 +167,7 @@
     {
       "id": "e011",
       "sequence": 11,
-      "observedAt": "2026-11-27T00:00:11+00:00",
+      "observedAt": "2026-11-27T03:01:11Z",
       "type": "refund_request",
       "payload": {
         "commit": "C2"
@@ -176,7 +176,7 @@
     {
       "id": "e012",
       "sequence": 12,
-      "observedAt": "2026-11-27T00:00:12+00:00",
+      "observedAt": "2026-12-01T00:00:12Z",
       "type": "unlock_clock",
       "payload": {
         "date": "2026-12-01"
@@ -185,7 +185,7 @@
     {
       "id": "e013",
       "sequence": 13,
-      "observedAt": "2026-11-27T00:00:13+00:00",
+      "observedAt": "2026-12-01T00:00:13Z",
       "type": "claim",
       "payload": {
         "beneficiary": "U1",
@@ -195,7 +195,7 @@
     {
       "id": "e014",
       "sequence": 14,
-      "observedAt": "2026-11-27T00:00:14+00:00",
+      "observedAt": "2026-12-01T00:00:14Z",
       "type": "income_withdrawal",
       "payload": {
         "amount": "10000"
